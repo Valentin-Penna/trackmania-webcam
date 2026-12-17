@@ -35,6 +35,49 @@ An "Optimize" mode tries several resolutions and exposures while you drive norma
 - Keys and gestures can be remapped, and gas and brake gestures can be inverted.
 - The camera never works without its window being visible.
 
+## Try it yourself
+
+You need Linux, a webcam and Python 3.12 or newer. The virtual controller uses uinput, which only exists on Linux; it works with Trackmania on Steam (Proton) and with any other game that accepts a controller.
+
+1. Clone the repo and install the dependencies in a virtual environment:
+
+   ```bash
+   git clone https://github.com/Valentin-Penna/trackmania-webcam.git
+   cd trackmania-webcam
+   python -m venv .venv
+   .venv/bin/pip install -r requirements.txt
+   ```
+
+2. Download the MediaPipe hand model (7.8 MB) into `modelos/`:
+
+   ```bash
+   mkdir -p modelos
+   curl -L -o modelos/hand_landmarker.task https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task
+   ```
+
+3. Let your user create virtual devices. On most distributions `/dev/uinput` belongs to the `input` group, so add yourself and log out and back in:
+
+   ```bash
+   sudo usermod -aG input $USER
+   ```
+
+4. Start it:
+
+   ```bash
+   .venv/bin/python -m tmwebcam
+   ```
+
+   Use `--camara 1` if your webcam is not `/dev/video0`, or `--sin-mando` to only watch the detection without creating the controller.
+
+### Playing
+
+- Sit so both hands fit in the picture, at chest height, as if holding a wheel.
+- The controller starts **off**. Raise both hands above the line on screen for one second (or press `C`) to turn it on, and do the same to turn it off.
+- Tilt the line between your palms to steer. Close your left hand to accelerate, open your right hand to brake, and hold both hands together in the middle to restart.
+- In the game, keep the default controls: steering on the left stick, gas on `W`, brake on the left trigger and restart on `R`. If you prefer other keys, change them in the **Controls** tab.
+- Press **Optimize** in the Delay tab and drive normally for about a minute: it picks the fastest camera settings that still see your hands. Your settings are saved in `ajustes.json`.
+- `Esc` or `Q` closes the app.
+
 ## Built with
 
 Python, MediaPipe, OpenCV, NumPy and evdev (uinput), on Linux.
