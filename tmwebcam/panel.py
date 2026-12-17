@@ -53,9 +53,14 @@ COLORES = {
 ALTO_PESTANAS = 44
 # Pestañas y botón de idioma en la barra de arriba (x dentro del panel).
 # Tres pestañas desde el 2026-12-17 (se añadió "Controles").
-PESTANAS = [("pestana_retraso", 8, 88), ("pestana_ajustes", 92, 172),
-            ("pestana_controles", 176, 258)]
-IDIOMA_X1, IDIOMA_X2 = 264, ANCHO - 8
+# Pestañas algo más estrechas desde que hay botón de cerrar (2026-12-17).
+PESTANAS = [("pestana_retraso", 8, 82), ("pestana_ajustes", 86, 160),
+            ("pestana_controles", 164, 240)]
+IDIOMA_X1, IDIOMA_X2 = 246, 300
+# Botón "×" para cerrar la app: en Hyprland la ventana no tiene barra con
+# botón de cerrar, y así no hace falta acordarse de Q o Esc.
+CERRAR_X1, CERRAR_X2 = 306, ANCHO - 8
+ROJO = (70, 70, 200)
 
 # Ajustes: geometría de los deslizadores.
 Y0_AJUSTES = 64
@@ -129,6 +134,8 @@ class Panel:
         # aviso si la tecla pulsada no vale.
         self.capturando = None
         self._aviso = None
+        # Lo pone a True el botón "×"; __main__.py lo mira y sale del bucle.
+        self.cerrar = False
 
     # ------------------------------------------------------------- ratón
     def _barra(self, i):
@@ -159,7 +166,9 @@ class Panel:
         if evento == cv2.EVENT_LBUTTONDOWN:
             if x >= self.x0 and y < ALTO_PESTANAS:
                 xp = x - self.x0
-                if xp >= IDIOMA_X1:
+                if xp >= CERRAR_X1:
+                    self.cerrar = True
+                elif xp >= IDIOMA_X1:
                     self._cambiar_idioma()
                 else:
                     self.pestana = sum(xp >= x1 for _, x1, _ in PESTANAS[1:])
@@ -260,6 +269,15 @@ class Panel:
             actual = textos.idioma == codigo
             _texto(img, codigo.upper(), cx, 27, 0.45, AMBAR_CLARO if actual else GRIS_OSCURO,
                    2 if actual else 1, centrado=True)
+        # Botón cerrar: una "×" de dos rayas; se pinta en rojo con el ratón encima.
+        mx, my = self._raton[0] - self.x0, self._raton[1]
+        encima = CERRAR_X1 <= mx <= CERRAR_X2 and 8 <= my <= 36
+        cv2.rectangle(img, (CERRAR_X1, 8), (CERRAR_X2, 36), ROJO if encima else GRIS_OSCURO,
+                      -1 if encima else 1)
+        cx, cy = (CERRAR_X1 + CERRAR_X2) // 2, 22
+        color = BLANCO if encima else GRIS
+        cv2.line(img, (cx - 6, cy - 6), (cx + 6, cy + 6), color, 2, cv2.LINE_AA)
+        cv2.line(img, (cx - 6, cy + 6), (cx + 6, cy - 6), color, 2, cv2.LINE_AA)
         if self.pestana == 0:
             self._dibujar_retraso(img, alto)
         elif self.pestana == 1:

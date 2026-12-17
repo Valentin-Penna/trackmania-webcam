@@ -76,7 +76,7 @@ You need Linux, a webcam and Python 3.12 or newer. The virtual controller uses u
 - Tilt the line between your palms to steer. Close your left hand to accelerate, open your right hand to brake, and hold both hands together in the middle to restart.
 - In the game, keep the default controls: steering on the left stick, gas on `W`, brake on the left trigger and restart on `R`. If you prefer other keys, change them in the **Controls** tab.
 - Press **Optimize** in the Delay tab and drive normally for about a minute: it picks the fastest camera settings that still see your hands. Your settings are saved in `ajustes.json`.
-- `Esc` or `Q` closes the app.
+- The × button at the top right, `Esc` or `Q` closes the app.
 
 ## Built with
 

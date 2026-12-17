@@ -198,6 +198,9 @@ def main():
                 optimizador.cancelar()
             elif tecla in (ord("q"), 27):
                 break
+            # Botón "×" del panel.
+            if panel.cerrar:
+                break
             if tecla == ord("o"):
                 alternar_optimizar()
             if tecla == ord("c"):
