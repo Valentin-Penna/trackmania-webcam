@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+modelos/*.task
+capturas/
+ajustes.json
